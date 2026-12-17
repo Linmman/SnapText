@@ -22,7 +22,7 @@ dotnet publish src\SnapText\SnapText.csproj -c Release -r win-x64 --self-contain
 ```
 src/SnapText/
 ├─ App.xaml(.cs)            启动、单实例、CLI 分流
-├─ Cli/CliRunner.cs         --grab / --grab-region / --ocr / --ocr-burst / --ocr-adaptive / --capture / --scan / --qr / --history / --loc / --bench
+├─ Cli/CliRunner.cs         --grab / --grab-region / --ocr / --ocr-burst / --ocr-adaptive / --capture / --screenshot / --scan / --qr / --history / --loc / --bench
 ├─ Core/                    控制器（热键→框选→OCR→剪贴板）、剪贴板服务、IPC 信号、自适应多帧选优（BurstRunner）、取字历史（HistoryStore）
 ├─ Capture/                 冻结截图、显示器枚举（DPI 感知）
 ├─ Overlay/                 多屏覆盖层：框选、遮罩、十字线、尺寸提示
@@ -76,6 +76,7 @@ src/SnapText/
 | 脚本 | 作用 | 环境要求 |
 |---|---|---|
 | `smoke-pipeline.ps1` | 截屏→OCR、区域取字+剪贴板读回、二维码往返、IPC 触发覆盖层 | 内容无关，锁屏也能跑；已有实例时自动跳过相关步骤 |
+| `smoke-screenshot.ps1` | 截图存档：`--screenshot --out <png>` → 退出码 0、文件存在、PNG 魔数、尺寸 = 虚拟桌面 | 内容无关，锁屏也能跑 |
 | `smoke-history.ps1` | 取字历史的写入/倒序/连续重复跳过/搜索/UTF-8 往返/条数上限裁剪/JSONL 格式/清空/用法退出码/默认存储路径（12 项断言） | 内容无关，锁屏也能跑；用临时文件隔离（`SNAPTEXT_HISTORY_FILE` / `SNAPTEXT_HISTORY_MAX`），可与运行中的实例并存 |
 | `smoke-loc.ps1` | 界面语言：`--loc check` 三语键集合一致 + 三语言 CLI 输出互不相同 + zh/ja/en 各启动一次应用（日志零 `Missing UI string`、托盘创建成功） | 锁屏也能跑；不改设置（语言用 `SNAPTEXT_LANG` 强制）；已有实例在运行时自动跳过启动项 |
 | `smoke-adaptive.ps1` | 自适应取字：静止画面走单帧快路径（frames=2/ocr=1）、画面在动走多帧选优（frames=6/ocr≥2 且结果正确） | 需解锁桌面（会显示一个小测试窗口，不注入键鼠、不写剪贴板）；可与运行中的实例并存 |
@@ -100,7 +101,8 @@ src/SnapText/
 - ✅ GDI+ 并发修复：修复前连续两次 e2e 中 PP-OCR 抛 `Object is currently in use elsewhere` 并静默回落系统 OCR（识别质量下降）；修复后连续两次 e2e 均命中 PP-OCRv5（conf=0.968，无回落）
 - ✅ 托盘「最近取字」子菜单的**点击复制**、以及「搜索历史…」面板：UIA 自动化实测——托盘右键菜单展开子菜单、点历史条目后剪贴板命中该条；搜索面板打开、搜索框可输入；日文界面下复测同样通过
 - ✅ 托盘/exe 图标改为嵌入 `SnapText.ico` 资源：exe 图标 `ExtractAssociatedIcon` 提取渲染一致；托盘实测——启动新构建后日志 `Tray icon created.`、UIA 枚举到 `SystemTray.NormalButton "SnapText · 屏幕取字"`，屏上放大截图为蓝底白「字」（与设计一致）
-- ✅ 界面语言（`tools/smoke-loc.ps1`，8/8 PASS）：三语言文案表键集合一致（117 键 × 3 语言）；CLI 输出随 `SNAPTEXT_LANG` 切换且三种语言互不相同；zh/ja/en 各启动一次应用，日志均无 `Missing UI string`、托盘创建成功
+- ✅ 截图存档（`tools/smoke-screenshot.ps1`，4/4 PASS）：`--screenshot --out` 产出 2880×1800 PNG；单元测试覆盖默认文件夹解析、`SnapText-yyyyMMdd-HHmmss.png` 命名、同秒重名 `-2`/`-3` 与 PNG 落盘（`tests/SnapText.Tests/ScreenshotArchiveTests.cs`，6 个用例）
+- ✅ 界面语言（`tools/smoke-loc.ps1`，8/8 PASS）：三语言文案表键集合一致（127 键 × 3 语言）；CLI 输出随 `SNAPTEXT_LANG` 切换且三种语言互不相同；zh/ja/en 各启动一次应用，日志均无 `Missing UI string`、托盘创建成功
 - ✅ 设置窗口「界面语言」下拉与"保存后即时切换"：UIA 自动化实测——选「日本語」保存后 settings.json 持久化为 ja，托盘提示与新开窗口标题即时切换，历史搜索面板在日文界面下可用；随后还原「跟随系统」
 
 ## 六、README 三语同步规则

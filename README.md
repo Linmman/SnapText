@@ -46,10 +46,11 @@ Windows may show a SmartScreen warning the first time (the app is not code-signe
 |---|---|
 | `Ctrl+Alt+Q` | Grab: freeze the screen, drag a box, text goes to the clipboard. If the picture is moving (a playing video), several frames are sampled automatically and the cleanest one is used |
 | `Ctrl+Alt+R` | Re-grab the **same region** you used last (no dragging — for a fixed subtitle position) |
+| `Ctrl+Alt+Shift+S` | Save a screenshot: capture the whole desktop to a PNG in the screenshot folder (default `Pictures\SnapText\Screenshots`) — no editor, no focus stealing; the notification has an **Open folder** button |
 | Tray left-click | Same as `Ctrl+Alt+Q` |
 | `Esc` / right-click | Cancel the selection |
 
-Every hotkey can be changed, or cleared to disable it entirely, in **Settings** (tray → right-click → Settings). Settings also cover: interface language (中文 / 日本語 / English — follows Windows by default), OCR engine, silent copy vs. an editable result window, joining lines into one sentence, which program opens links, run at login, whether the last 200 grabs are kept locally, and optionally saving the screenshot.
+Every hotkey can be changed, or cleared to disable it entirely, in **Settings** (tray → right-click → Settings). Settings also cover: interface language (中文 / 日本語 / English — follows Windows by default), OCR engine, silent copy vs. an editable result window, joining lines into one sentence, which program opens links, the screenshot folder, copying the screenshot path to the clipboard after saving, run at login, whether the last 200 grabs are kept locally, and optionally saving the screenshot.
 
 ## What it can do
 
@@ -61,6 +62,7 @@ Every hotkey can be changed, or cleared to disable it entirely, in **Settings** 
 - **Links** — if the result contains a URL, the notification offers **Open link** (your default browser, or any program you choose). A result that *is* a link gets stray spaces removed and `https://` completed; mixed text is never rewritten.
 - **Chinese-aware cleanup** — the phantom spaces OCR inserts between Chinese characters are removed; multiple lines can be joined into one sentence.
 - **Two OCR engines** — PP-OCRv5 locally (best for mixed Chinese/Latin, e.g. URLs and code) with Windows' built-in OCR as a fast fallback. Auto, or pick one. Measured comparison in [docs/Development.md](docs/Development.md).
+- **Screenshot archive** — press `Ctrl+Alt+Shift+S` and the whole desktop is saved as a PNG into a folder you choose (default `Pictures\SnapText\Screenshots`), named `SnapText-yyyyMMdd-HHmmss.png` (collisions get `-2`, `-3`). No editor window and no focus stealing — just a small notification with an **Open folder** button; optionally the saved path is copied to the clipboard.
 - **Multi-monitor, mixed DPI** — one overlay per monitor, coordinates handled in physical pixels.
 
 ## Command line (optional)
@@ -75,6 +77,7 @@ SnapText.exe --ocr shot.png --engine ppocr --out r.txt     # OCR a file (no tray
 SnapText.exe --scan qr.png                                 # decode a QR / barcode
 SnapText.exe --qr "https://example.com" --out qr.png       # generate a QR code
 SnapText.exe --capture --out screen.png                    # capture the whole desktop
+SnapText.exe --screenshot --out shot.png                   # save a screenshot to the screenshot folder (or --out)
 SnapText.exe --history list --n 20                         # recent grabs, newest first
 SnapText.exe --history search <text>                       # search the grab history
 SnapText.exe --history clear                               # clear the grab history

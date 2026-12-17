@@ -5,6 +5,7 @@
 ## [Unreleased]
 
 ### 新增
+- **截图存档**：新增「截图存档」热键（默认 `Ctrl+Alt+Shift+S`）——按下即截取整个屏幕并保存为 PNG 到预设文件夹（默认 `图片\SnapText\Screenshots`，可在设置中修改），文件名 `SnapText-yyyyMMdd-HHmmss.png`，不弹编辑器、不抢焦点，轻提示带「打开文件夹」按钮；设置新增「保存后把文件路径复制到剪贴板」；CLI 新增 `--screenshot [--out <file>]`
 - **xUnit 单元测试工程**（`tests/SnapText.Tests`，64 个用例）与 CI workflow（`.github/workflows/ci.yml`：构建 + 测试 + 三语校验）；覆盖 UrlHelper 边界、PostProcessor 净化/合行、热键解析全部分支、选帧打分与三语文案表一致性
 - CLI `--help` / `-h`：输出全部子命令与常用选项（三语文案）
 - **应用图标**：exe 与托盘共用一份嵌入的 `SnapText.ico`（`tools/make-icon.ps1` 生成），托盘不再运行时画字

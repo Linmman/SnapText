@@ -32,6 +32,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Loc Tray_Grab}" VerticalAlignment="Center" Margin="0,0,0,8" />
@@ -41,6 +42,10 @@
             <TextBlock Grid.Row="1" Grid.Column="0" Text="{loc:Loc Tray_RepeatLast}" VerticalAlignment="Center" Margin="0,0,0,8" />
             <TextBox x:Name="RepeatHotkeyBox" Grid.Row="1" Grid.Column="1" Height="26" Margin="0,0,0,8" VerticalContentAlignment="Center"
                      AutomationProperties.Name="{loc:Loc A11y_Hotkey_Repeat}" />
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="{loc:Loc Shot_Label}" VerticalAlignment="Center" Margin="0,0,0,8" />
+            <TextBox x:Name="ScreenshotHotkeyBox" Grid.Row="2" Grid.Column="1" Height="26" Margin="0,0,0,8" VerticalContentAlignment="Center"
+                     AutomationProperties.Name="{loc:Loc A11y_Hotkey_Screenshot}" />
 
         </Grid>
 
@@ -65,12 +70,28 @@
         <TextBlock Text="{loc:Loc Settings_LinkOpenerHint}"
                    Foreground="#FF6B6B6B" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" />
 
+        <TextBlock Text="{loc:Loc Settings_ScreenshotFolder}" FontWeight="SemiBold" Margin="0,16,0,8" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="ScreenshotFolderBox" Grid.Column="0" Height="26" VerticalContentAlignment="Center"
+                     AutomationProperties.Name="{loc:Loc Settings_ScreenshotFolder}" />
+            <Button Grid.Column="1" Content="{loc:Loc Common_Browse}" Width="72" Height="26" Margin="8,0,0,0"
+                    Click="OnBrowseScreenshotFolderClick" />
+        </Grid>
+        <TextBlock Text="{loc:Loc Settings_ScreenshotFolderHint}"
+                   Foreground="#FF6B6B6B" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" />
+
         <CheckBox x:Name="SilentCopyCheck" Content="{loc:Loc Settings_SilentCopy}" Margin="0,16,0,0"
                   AutomationProperties.Name="{loc:Loc Settings_SilentCopy}" />
         <CheckBox x:Name="MergeLinesCheck" Content="{loc:Loc Settings_MergeLines}" Margin="0,8,0,0"
                   AutomationProperties.Name="{loc:Loc Settings_MergeLines}" />
         <CheckBox x:Name="SaveCaptureCheck" Content="{loc:Loc Settings_SaveCapture}" Margin="0,8,0,0"
                   AutomationProperties.Name="{loc:Loc Settings_SaveCapture}" />
+        <CheckBox x:Name="CopyScreenshotPathCheck" Content="{loc:Loc Settings_CopyScreenshotPath}" Margin="0,8,0,0"
+                  AutomationProperties.Name="{loc:Loc Settings_CopyScreenshotPath}" />
         <CheckBox x:Name="SaveHistoryCheck" Content="{loc:Loc Settings_SaveHistory}"
                   Margin="0,8,0,0" AutomationProperties.Name="{loc:Loc Settings_SaveHistory}" />
         <CheckBox x:Name="AutoStartCheck" Content="{loc:Loc Settings_AutoStart}" Margin="0,8,0,0"

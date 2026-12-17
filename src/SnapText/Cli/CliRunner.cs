@@ -38,6 +38,9 @@ internal static class CliRunner
             case "--capture":
                 exitCode = RunCapture(args);
                 return true;
+            case "--screenshot":
+                exitCode = RunScreenshot(args);
+                return true;
             case "--bench":
                 exitCode = RunBench(args);
                 return true;
@@ -138,6 +141,38 @@ internal static class CliRunner
         catch (Exception ex)
         {
             Log.Error("CLI --capture failed", ex);
+            Print("FAILED: " + ex.Message);
+            return 1;
+        }
+    }
+
+    /// <summary>截图存档：截取整个虚拟桌面保存为 PNG。--out 指定路径；缺省保存到设置里的截图文件夹（默认 图片\SnapText\Screenshots）。</summary>
+    private static int RunScreenshot(string[] args)
+    {
+        var outPath = GetOption(args, "--out");
+        try
+        {
+            using var capture = ScreenCapture.CaptureAll();
+            string path;
+            if (!string.IsNullOrWhiteSpace(outPath))
+            {
+                var full = Path.GetFullPath(outPath!);
+                var dir = Path.GetDirectoryName(full);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                capture.Bitmap.Save(full, ImageFormat.Png);
+                path = full;
+            }
+            else
+            {
+                path = ScreenshotArchive.Save(capture.Bitmap, SettingsStore.Load().ScreenshotFolder);
+            }
+
+            Print($"OK {capture.Bitmap.Width}x{capture.Bitmap.Height} -> {path}");
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            Log.Error("CLI --screenshot failed", ex);
             Print("FAILED: " + ex.Message);
             return 1;
         }

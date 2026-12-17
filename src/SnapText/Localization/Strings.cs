@@ -49,6 +49,9 @@ internal static class Strings
         ["Toast_OpenLink"] = "打开链接",
         ["Toast_OpenLinkFailed_Title"] = "打不开链接",
         ["Toast_OpenLinkFailed_Body"] = "{0}（检查设置里的「打开链接的程序」）",
+        ["Toast_ScreenshotSaved_Title"] = "截图已保存",
+        ["Toast_ScreenshotFailed_Title"] = "截图保存失败",
+        ["Toast_OpenFolder"] = "打开文件夹",
         ["Err_OcrFailed"] = "OCR 失败。",
 
         // —— 取字历史 ——
@@ -110,6 +113,13 @@ internal static class Strings
         ["Engine_Windows"] = "Windows 系统 OCR（不装模型，纯英文场景快）",
         ["Settings_LinkOpener"] = "打开链接的程序",
         ["Settings_LinkOpenerHint"] = "留空 = 系统默认浏览器；也可以指定某个 exe（例如另一个浏览器），链接会作为参数传给它。",
+        ["Shot_Label"] = "截图存档",
+        ["Settings_ScreenshotFolder"] = "截图保存位置",
+        ["Settings_ScreenshotFolderHint"] = "留空 = 图片\\SnapText\\Screenshots；点「浏览…」可选其他文件夹。",
+        ["Settings_CopyScreenshotPath"] = "截图保存后把文件路径复制到剪贴板",
+        ["Settings_InvalidScreenshotHotkey"] = "截图热键无效：{0}",
+        ["Settings_PickScreenshotFolder"] = "选择截图保存文件夹",
+        ["A11y_Hotkey_Screenshot"] = "截图存档热键",
         ["Settings_SilentCopy"] = "识别后静默复制到剪贴板（不弹出结果窗口）",
         ["Settings_MergeLines"] = "多行合并为一整行（适合视频字幕、整句提取）",
         ["Settings_SaveCapture"] = "同时把截图保存为 PNG（图片\\SnapText 目录）",
@@ -155,6 +165,7 @@ internal static class Strings
 
               --ocr <图片路径> [--out 文本.txt] [--engine auto|ppocr|windows] [--no-merge]    识别图片中的文字
               --capture [--out 截图.png]                                                      全屏截图存为 PNG
+              --screenshot [--out 图片.png]                                                   截图存档：保存到设置里的文件夹（或 --out）
               --grab-region <x,y,w,h> [--out 文本.txt] [--no-copy] [--no-merge]               固定屏幕区域取字
               --ocr-burst <图1> [图2 …] [--out 文本.txt]                                      多图连拍选优
               --ocr-adaptive <x,y,w,h> [--out 文本.txt] [--no-copy] [--no-merge]              自适应多帧取字
@@ -211,6 +222,9 @@ internal static class Strings
         ["Toast_OpenLink"] = "リンクを開く",
         ["Toast_OpenLinkFailed_Title"] = "リンクを開けません",
         ["Toast_OpenLinkFailed_Body"] = "{0}（設定の「リンクを開くプログラム」を確認してください）",
+        ["Toast_ScreenshotSaved_Title"] = "スクリーンショットを保存しました",
+        ["Toast_ScreenshotFailed_Title"] = "スクリーンショットの保存に失敗しました",
+        ["Toast_OpenFolder"] = "フォルダーを開く",
         ["Err_OcrFailed"] = "OCR に失敗しました。",
 
         // —— 取得履歴 ——
@@ -272,6 +286,13 @@ internal static class Strings
         ["Engine_Windows"] = "Windows OCR（モデル不要。英語のみの場面で高速）",
         ["Settings_LinkOpener"] = "リンクを開くプログラム",
         ["Settings_LinkOpenerHint"] = "空欄なら既定のブラウザー。任意の exe（別のブラウザーなど）を指定でき、リンクが引数として渡されます。",
+        ["Shot_Label"] = "スクリーンショット保存",
+        ["Settings_ScreenshotFolder"] = "スクリーンショットの保存先",
+        ["Settings_ScreenshotFolderHint"] = "空欄 = ピクチャ\\SnapText\\Screenshots。「参照…」で別のフォルダーを選択できます。",
+        ["Settings_CopyScreenshotPath"] = "保存後にファイルパスをクリップボードへコピー",
+        ["Settings_InvalidScreenshotHotkey"] = "スクリーンショットのホットキーが無効です: {0}",
+        ["Settings_PickScreenshotFolder"] = "スクリーンショットの保存先フォルダーを選択",
+        ["A11y_Hotkey_Screenshot"] = "スクリーンショット保存のホットキー",
         ["Settings_SilentCopy"] = "認識後にクリップボードへ静かにコピー（結果ウィンドウを出さない）",
         ["Settings_MergeLines"] = "複数行を 1 行にまとめる（動画字幕や一文の抽出に）",
         ["Settings_SaveCapture"] = "スクリーンショットも PNG で保存（ピクチャ\\SnapText）",
@@ -317,6 +338,7 @@ internal static class Strings
 
               --ocr <画像パス> [--out テキスト.txt] [--engine auto|ppocr|windows] [--no-merge]    画像内のテキストを認識
               --capture [--out スクリーンショット.png]                                            全画面を PNG 保存
+              --screenshot [--out 画像.png]                                                       スクリーンショット保存：設定のフォルダー（または --out）へ
               --grab-region <x,y,w,h> [--out テキスト.txt] [--no-copy] [--no-merge]               固定領域から文字を取得
               --ocr-burst <画像1> [画像2 …] [--out テキスト.txt]                                  複数画像の連写から最良を抽出
               --ocr-adaptive <x,y,w,h> [--out テキスト.txt] [--no-copy] [--no-merge]              適応マルチフレーム取得
@@ -373,6 +395,9 @@ internal static class Strings
         ["Toast_OpenLink"] = "Open link",
         ["Toast_OpenLinkFailed_Title"] = "Could not open link",
         ["Toast_OpenLinkFailed_Body"] = "{0} (check \"Program for opening links\" in Settings)",
+        ["Toast_ScreenshotSaved_Title"] = "Screenshot saved",
+        ["Toast_ScreenshotFailed_Title"] = "Could not save screenshot",
+        ["Toast_OpenFolder"] = "Open folder",
         ["Err_OcrFailed"] = "OCR failed.",
 
         // —— Grab history ——
@@ -434,6 +459,13 @@ internal static class Strings
         ["Engine_Windows"] = "Windows OCR (no models; fast for English-only text)",
         ["Settings_LinkOpener"] = "Program for opening links",
         ["Settings_LinkOpenerHint"] = "Leave empty for the default browser; or pick an .exe (e.g. another browser) — the link is passed to it as an argument.",
+        ["Shot_Label"] = "Save screenshot",
+        ["Settings_ScreenshotFolder"] = "Screenshot folder",
+        ["Settings_ScreenshotFolderHint"] = "Leave empty for Pictures\\SnapText\\Screenshots; click Browse to pick another folder.",
+        ["Settings_CopyScreenshotPath"] = "Copy the file path to the clipboard after saving",
+        ["Settings_InvalidScreenshotHotkey"] = "Invalid screenshot hotkey: {0}",
+        ["Settings_PickScreenshotFolder"] = "Choose the screenshot folder",
+        ["A11y_Hotkey_Screenshot"] = "Save screenshot hotkey",
         ["Settings_SilentCopy"] = "Copy silently after recognition (no result window)",
         ["Settings_MergeLines"] = "Join lines into one (good for subtitles and whole sentences)",
         ["Settings_SaveCapture"] = "Also save the screenshot as PNG (Pictures\\SnapText)",
@@ -479,6 +511,7 @@ internal static class Strings
 
               --ocr <image> [--out text.txt] [--engine auto|ppocr|windows] [--no-merge]    Recognize text in an image
               --capture [--out shot.png]                                                   Capture the full screen as PNG
+              --screenshot [--out shot.png]                                                Save a screenshot to the screenshot folder (or --out)
               --grab-region <x,y,w,h> [--out text.txt] [--no-copy] [--no-merge]            Grab text from a fixed screen region
               --ocr-burst <image1> [image2 ...] [--out text.txt]                           Pick the best frame from several images
               --ocr-adaptive <x,y,w,h> [--out text.txt] [--no-copy] [--no-merge]           Adaptive multi-frame grabbing

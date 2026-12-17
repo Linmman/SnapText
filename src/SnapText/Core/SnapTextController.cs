@@ -91,6 +91,8 @@ internal sealed class SnapTextController : IDisposable
             ToastService.Show(Loc.T("Toast_HotkeyRegisterFailed_Title"), error);
         if (!_hotkeys.Register(_settings.RepeatHotkey, RepeatLast, out error))
             ToastService.Show(Loc.T("Toast_HotkeyRegisterFailed_Title"), error);
+        if (!_hotkeys.Register(_settings.ScreenshotHotkey, SaveScreenshot, out error))
+            ToastService.Show(Loc.T("Toast_HotkeyRegisterFailed_Title"), error);
 
         AutoStart.Apply(_settings.AutoStart);
 
@@ -225,6 +227,58 @@ internal sealed class SnapTextController : IDisposable
         catch (Exception ex)
         {
             Log.Error("RepeatLast failed", ex);
+        }
+    }
+
+    /// <summary>热键：截取整个屏幕并保存为 PNG 到预设文件夹（不弹编辑器、不抢焦点）。</summary>
+    private void SaveScreenshot()
+    {
+        try
+        {
+            if (_overlay is not null) return;   // 正在框选时忽略，避免与取字流程打架
+
+            using var capture = ScreenCapture.CaptureAll();
+            var path = ScreenshotArchive.Save(capture.Bitmap, _settings.ScreenshotFolder);
+            if (_settings.CopyScreenshotPath)
+                ClipboardService.TrySetText(path);
+
+            ToastService.Show(
+                Loc.T("Toast_ScreenshotSaved_Title"),
+                Path.GetFileName(path),
+                actionLabel: Loc.T("Toast_OpenFolder"),
+                action: () => OpenContainingFolder(path));
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Screenshot save failed", ex);
+            ToastService.Show(Loc.T("Toast_ScreenshotFailed_Title"), ex.Message);
+        }
+    }
+
+    /// <summary>在资源管理器中定位刚保存的截图文件。</summary>
+    private static void OpenContainingFolder(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "explorer.exe",
+                    UseShellExecute = true,
+                    ArgumentList = { "/select," + path }
+                });
+            }
+            else
+            {
+                var dir = Path.GetDirectoryName(path);
+                if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir))
+                    Process.Start(new ProcessStartInfo { FileName = dir, UseShellExecute = true });
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Open containing folder failed", ex);
         }
     }
 

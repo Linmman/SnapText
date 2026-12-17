@@ -8,6 +8,15 @@ internal sealed class AppSettings
     /// <summary>重复上次区域热键（留空 = 关闭该热键）。</summary>
     public string RepeatHotkey { get; set; } = "Ctrl+Alt+R";
 
+    /// <summary>截图存档热键（留空 = 关闭该热键）：按下即截取整个屏幕并保存为 PNG。</summary>
+    public string ScreenshotHotkey { get; set; } = "Ctrl+Alt+Shift+S";
+
+    /// <summary>截图存档的保存文件夹（留空 = 图片\SnapText\Screenshots）。支持环境变量。</summary>
+    public string ScreenshotFolder { get; set; } = "";
+
+    /// <summary>截图保存后把文件路径复制到剪贴板。</summary>
+    public bool CopyScreenshotPath { get; set; }
+
     /// <summary>打开链接用的程序（留空 = 系统默认浏览器）。填 exe 路径，链接会作为参数传入。</summary>
     public string LinkOpener { get; set; } = "";
 

@@ -19,6 +19,8 @@ internal partial class SettingsWindow : Window
 
         GrabHotkeyBox.Text = settings.GrabHotkey;
         RepeatHotkeyBox.Text = settings.RepeatHotkey;
+        ScreenshotHotkeyBox.Text = settings.ScreenshotHotkey;
+        ScreenshotFolderBox.Text = settings.ScreenshotFolder;
         LinkOpenerBox.Text = settings.LinkOpener;
         LanguageCombo.SelectedIndex = settings.Language?.ToLowerInvariant() switch
         {
@@ -36,6 +38,7 @@ internal partial class SettingsWindow : Window
         SilentCopyCheck.IsChecked = settings.SilentCopy;
         MergeLinesCheck.IsChecked = settings.MergeLines;
         SaveCaptureCheck.IsChecked = settings.SaveCapture;
+        CopyScreenshotPathCheck.IsChecked = settings.CopyScreenshotPath;
         SaveHistoryCheck.IsChecked = settings.SaveHistory;
         AutoStartCheck.IsChecked = settings.AutoStart;
     }
@@ -58,9 +61,18 @@ internal partial class SettingsWindow : Window
             return;
         }
 
+        var screenshotHotkey = ScreenshotHotkeyBox.Text.Trim();
+        if (!HotkeyService.IsDisabled(screenshotHotkey) && !HotkeyService.TryParse(screenshotHotkey, out _, out _, out var screenshotError))
+        {
+            MessageBox.Show(this, Loc.T("Settings_InvalidScreenshotHotkey", screenshotError), "SnapText", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
 
         _settings.GrabHotkey = grabHotkey;
         _settings.RepeatHotkey = repeatHotkey;
+        _settings.ScreenshotHotkey = screenshotHotkey;
+        _settings.ScreenshotFolder = ScreenshotFolderBox.Text.Trim();
+        _settings.CopyScreenshotPath = CopyScreenshotPathCheck.IsChecked == true;
         _settings.LinkOpener = LinkOpenerBox.Text.Trim();
         _settings.Language = LanguageCombo.SelectedIndex switch
         {
@@ -100,6 +112,21 @@ internal partial class SettingsWindow : Window
 
         if (dialog.ShowDialog(this) == true)
             LinkOpenerBox.Text = dialog.FileName;
+    }
+
+    private void OnBrowseScreenshotFolderClick(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFolderDialog
+        {
+            Title = Loc.T("Settings_PickScreenshotFolder")
+        };
+
+        var current = SnapText.Core.ScreenshotArchive.ResolveFolder(ScreenshotFolderBox.Text);
+        if (System.IO.Directory.Exists(current))
+            dialog.InitialDirectory = current;
+
+        if (dialog.ShowDialog(this) == true)
+            ScreenshotFolderBox.Text = dialog.FolderName;
     }
 
     private void OnCancelClick(object sender, RoutedEventArgs e) => Close();
