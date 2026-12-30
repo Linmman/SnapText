@@ -1,7 +1,8 @@
 # Privacy Policy / 隐私政策
 
 **SnapText** — 屏幕取字软件 / on-screen text grabber
-Effective date / 生效日期：2026-12-17
+Effective date / 生效日期：2026-12-17 (updated / 更新：2026-12-30)
+Applies to / 适用范围：SnapText 0.2.0 (the release distributed via winget) and later builds on `main`; where behaviour differs between 0.2.0 and newer builds, both are noted. / 适用于通过 winget 分发的 SnapText 0.2.0 及 `main` 上的后续构建；0.2.0 与较新版本行为有差异处，均已分别注明。
 
 ---
 
@@ -22,7 +23,7 @@ SnapText is a local, offline Windows utility. It does not operate any servers an
 | Screen content | Only when you trigger a grab (hotkey, tray icon, or CLI). Captured into memory, recognized, then discarded. | Memory only | Not persisted, unless you enable the optional screenshot saving described below |
 | Recognized text | Written to the clipboard so you can paste it | Windows clipboard | Managed by Windows / your clipboard tools |
 | Grab history (optional, on by default) | Every successful grab appends one record | `%LOCALAPPDATA%\SnapText\history.jsonl` (plain text) | At most 200 entries; oldest removed automatically. Turn off in Settings, or clear anytime from the tray menu (Recent grabs → Clear history) or the history search panel; deleting the file also works |
-| Logs | Operational events while the app runs | `%LOCALAPPDATA%\SnapText\logs\app-yyyyMMdd.log` (plain text; may contain fragments of grabbed text, e.g. an opened URL) | Deleted automatically after 30 days |
+| Logs | Operational events while the app runs | `%LOCALAPPDATA%\SnapText\logs\app-yyyyMMdd.log` (plain text; may contain fragments of grabbed text, e.g. an opened URL) | **v0.2.0:** kept until you delete them — this release does not remove old logs automatically. **Newer builds (0.3.0 and later on `main`):** logs older than 30 days are deleted automatically. You can delete the log files at any time |
 | Settings | When you change a setting | `%LOCALAPPDATA%\SnapText\settings.json` | Kept until you delete it |
 | Screenshots (optional, off by default) | Only if you enable "Also save screenshot as PNG" | `Pictures\SnapText\yyyyMMdd-HHmmss.png` | Kept until you delete them |
 | Run-at-login entry (optional, off by default) | Only if you enable "Start with Windows" | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\SnapText` | Removed when you turn the option off |
@@ -70,7 +71,7 @@ SnapText 是一款本地离线的 Windows 小工具，不运营任何服务器�
 | 屏幕画面 | 仅在你触发取字时（热键、托盘图标或命令行）。截取到内存、识别后即丢弃 | 仅内存 | 不落盘（除非你开启下文的可选截图保存） |
 | 识别出的文字 | 写入剪贴板供你粘贴 | Windows 剪贴板 | 由 Windows 与你自己的剪贴板工具管理 |
 | 取字历史（可选，默认开启） | 每次成功取字追加一条记录 | `%LOCALAPPDATA%\SnapText\history.jsonl`（明文） | 最多 200 条，超出自动删最旧的；可在设置里关闭记录，或随时在托盘菜单「最近取字 → 清空历史」、历史搜索面板清空；直接删除该文件亦可 |
-| 日志 | 软件运行中的运行事件 | `%LOCALAPPDATA%\SnapText\logs\app-yyyyMMdd.log`（明文；可能包含取到的文字片段，例如打开的网址） | 30 天后自动删除 |
+| 日志 | 软件运行中的运行事件 | `%LOCALAPPDATA%\SnapText\logs\app-yyyyMMdd.log`（明文；可能包含取到的文字片段，例如打开的网址） | **v0.2.0：** 保留至你手动删除——该版本不会自动清理旧日志。**较新构建（0.3.0 及 `main` 后续版本）：** 超过 30 天的日志自动删除。可随时手动删除日志文件 |
 | 设置 | 修改设置时 | `%LOCALAPPDATA%\SnapText\settings.json` | 保留至你删除 |
 | 截图（可选，默认关闭） | 仅当你开启「同时把截图保存为 PNG」 | `图片\SnapText\yyyyMMdd-HHmmss.png` | 保留至你删除 |
 | 开机自启项（可选，默认关闭） | 仅当你开启「开机自动启动」 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\SnapText` | 关闭选项时移除 |
